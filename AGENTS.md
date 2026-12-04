@@ -86,3 +86,4 @@ Serve locally with `python3 -m http.server 8765` from the repo root, then:
 - Keep changes minimal and practical. Jasper dislikes over-engineering and is on mobile.
 - After any change: `python3 gen-sw.py`, commit, push. Commit messages end with the attribution lines if the session requires them.
 - Update `CHANGELOG.md` (human-readable) and this file (technical) with every change.
+- Versions: tag releases `vMAJOR.MINOR.PATCH` (patch = fix, minor = feature, major = new upstream Trimps version or another big change), add a matching heading to `CHANGELOG.md`, and push the tag (`git push origin vX.Y.Z`). Current: v1.0.0.
