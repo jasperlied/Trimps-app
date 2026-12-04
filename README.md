@@ -13,6 +13,10 @@ A personal, installable copy of [Trimps](https://trimps.github.io) for an Androi
 2. Wait until the game has loaded once, so it is cached for offline use.
 3. Tap **⋮ → Add to Home screen → Install**.
 
+## Cloud save (GitHub Gist)
+
+Tap **Cloud** in the bottom bar and paste a GitHub token that has only the `gist` scope ([create one](https://github.com/settings/tokens/new?scopes=gist&description=Trimps%20app%20save)). The app keeps your save and AutoTrimps settings in a secret gist. It uploads every 10 minutes and whenever you leave the app. On another device, connect with the same token and it offers to load the newer save. The token stays on the device and is never in this repo.
+
 ## Good to know
 
 - Your progress lives in the app's storage on the phone. Use the game's **Export** button now and then to keep a backup.
