@@ -19,6 +19,9 @@
 	#topRow .workBtn { font-size: 8px; padding: 0; line-height: 1.25; }
 	#topRow .sizeSecRegular { font-size: 8px; }
 	#miscColumn .playerGatherSm { margin-bottom: 1px; }
+	/* Void Map Clarifier badge: small, so the Science amount stays visible */
+	#science > div[onclick*="VoidMapClarifier"] { width: auto !important; font-size: 7px !important; line-height: 1 !important; padding: 0 2px; }
+	#science > div[onclick*="VoidMapClarifier"] hr { margin: 1px 0; }
 	#fragmentsPs, #gemsPs { display: none !important; }
 	/* trimps box */
 	#trimps .row { margin: 0; }
@@ -27,7 +30,10 @@
 	#unempHide, #empHide { font-size: 8px; line-height: 1.1; }
 	#trimps .title { font-size: 1.1em; }
 	#trimps .resProgress { margin-top: 1px; }
-	#trapArea, #trimpsPs { display: none !important; }
+	#trapArea { margin-top: 1px; }
+	#trimpsCollectBtn, #trimpsCollecting { font-size: 8px; padding: 0; line-height: 1.25; }
+	#trappingProgress { display: none; }
+	#trimpsPs { margin-left: 4px; }
 	#fluffyBox, #turkimpBuff { font-size: 7px; max-height: 13px; overflow: hidden; line-height: 1.1; }
 	#fluffyExpContainer { display: none; }
 	#trimps > .row { max-height: 14px; }
