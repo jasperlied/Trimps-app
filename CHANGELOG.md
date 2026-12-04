@@ -1,0 +1,12 @@
+# Changelog
+
+What changed in the app, newest first. Technical details for agents and developers are in `AGENTS.md`.
+
+## 2026-12-04
+- Added `AGENTS.md` (complete list of customizations, update procedure, tests) and the tools under `dev/`.
+- Update fix: the app always loads the newest page when online, and updates never cache stale files.
+- **Cloud save** to a secret GitHub Gist (Cloud button in the bottom bar).
+- Phone layout: Check Traps and the breeding rate are back, and the Science amount is visible again.
+- Phone layout: smaller top row, the build area shows only the Build button, no empty line in the battle header, the maps list fits on screen.
+- The app is locked to landscape.
+- First release: installable offline app, Trimps 5.10.1, AutoTrimps (SadAugust 7.2.8) built in with Light and Full profiles, zone-301 starter save with all bone rewards, offline progress through Time Warp.

@@ -2,11 +2,11 @@
 import os, hashlib, json
 root = os.path.dirname(os.path.abspath(__file__))
 skip_dirs = {'.git', 'Playfab/PlayFabSDK/node_modules'}
-skip_files = {'gen-sw.py', 'sw.js', 'README.md', 'license.txt', 'ScreenReader.html', 'updates.html', 'CNAME', '.nojekyll'}
+skip_files = {'gen-sw.py', 'sw.js', 'README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md', 'license.txt', 'ScreenReader.html', 'updates.html', 'CNAME', '.nojekyll'}
 files = []
 h = hashlib.sha256()
 for d, dirs, fs in os.walk(root):
-    dirs[:] = sorted(x for x in dirs if not x.startswith('.'))
+    dirs[:] = sorted(x for x in dirs if not x.startswith('.') and not (d == root and x == 'dev'))
     for f in sorted(fs):
         rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
         if f in skip_files or f.startswith('.'):
