@@ -3,8 +3,8 @@
    This shrinks the top row and the build queue so buildings and the battle get the space. */
 @media (orientation: landscape) and (max-height: 600px) {
 	/* ---- top row ---- */
-	#topRow { height: 10.5vw; margin-bottom: 4px; }
-	#topRow .playerGather { font-size: 10px; line-height: 1.15; border-width: 1px; margin-bottom: 0; }
+	#topRow { height: 9vw; margin-bottom: 4px; }
+	#topRow .playerGather { font-size: 9px; line-height: 1.15; border-width: 1px; margin-bottom: 0; }
 	#topRow .title { font-size: 1.15em; }
 	#topRow .playerGatherSm > .title { font-size: 1.05em; }
 	#topRow .ownedArea { font-size: 1em; }
@@ -13,23 +13,28 @@
 	#resourceColumn .resourceRow { height: 50%; }
 	#resourceColumn .maxH { padding-bottom: 2px; }
 	#boneShrineBtn { font-size: 7px; width: 22%; line-height: 1.1; }
-	#topRow .resProgress { height: 9px; margin: 1px 3px 2px; font-size: 8px; line-height: 9px; }
-	#topRow .resProgress span { line-height: 9px; }
+	#topRow .resProgress { height: 8px; margin: 0 3px 1px; font-size: 7px; line-height: 8px; }
+	#topRow .resProgress span { line-height: 8px; }
 	#topRow .collectRow { margin: 0; }
-	#topRow .workBtn { font-size: 9px; padding: 1px 0; line-height: 1.2; }
-	#topRow .sizeSecRegular { font-size: 9px; }
+	#topRow .workBtn { font-size: 8px; padding: 0; line-height: 1.25; }
+	#topRow .sizeSecRegular { font-size: 8px; }
 	#miscColumn .playerGatherSm { margin-bottom: 1px; }
 	#fragmentsPs, #gemsPs { display: none !important; }
 	/* trimps box */
 	#trimps .row { margin: 0; }
 	#trimps .ownedArea { display: block; }
 	#unempHide br { display: none; }
-	#unempHide, #empHide { font-size: 9px; }
+	#unempHide, #empHide { font-size: 8px; line-height: 1.1; }
+	#trimps .title { font-size: 1.1em; }
+	#trimps .resProgress { margin-top: 1px; }
 	#trapArea, #trimpsPs { display: none !important; }
-	#fluffyBox, #turkimpBuff { font-size: 8px; }
+	#fluffyBox, #turkimpBuff { font-size: 7px; max-height: 13px; overflow: hidden; line-height: 1.1; }
+	#fluffyExpContainer { display: none; }
+	#trimps > .row { max-height: 14px; }
+	#additionalInfoParent { transform: none !important; font-size: 8px !important; margin-top: 1px !important; line-height: 1.2; }
 	/* log */
-	#logBtnGroup .btn { font-size: 9px; padding: 1px 2px; }
-	#log { height: calc(100% - 16px); font-size: 9px; }
+	#logBtnGroup .btn { font-size: 9px !important; padding: 1px 2px !important; line-height: 1.3 !important; }
+	#log { height: calc(100% - 27px); font-size: 9px; }
 
 	/* ---- build queue: only the Build button (and AutoTraps) ---- */
 	#queueContainer { height: auto; padding: 2px 0; margin-bottom: 3px; border-width: 1px; }
@@ -38,12 +43,17 @@
 	#buildingsQueue { display: none; }
 	#buildingsCollectBtn, #autoTrapBtn { font-size: 10px; padding: 1px 0; line-height: 1.3; }
 
+	/* ---- battle header: no empty second line under 'Trimps (x)' ---- */
+	#goodGuyName, #badGuyCol .battleStatsTitle { max-height: 1.4em; white-space: nowrap; overflow: hidden; }
+	#colGoodGuyName { height: auto; }
+	#battleHeadContainer { margin-bottom: 1px; }
+
 	/* ---- bottom bar ---- */
 	#settingsTable > tbody > tr > td, #settingsTable td * { font-size: 10px !important; padding-top: 2px !important; padding-bottom: 2px !important; line-height: 1.2 !important; }
 
 	/* ---- give the freed space to the lower half ---- */
-	.buyContainerSizeSm { height: calc(100vh - 10.5vw - var(--appBuyOffsetSm, 145px)); }
-	.buyContainerSizeLg { height: calc(100vh - 10.5vw - var(--appBuyOffsetLg, 125px)); }
-	#rightCol { height: calc(100vh - 10.5vw - 30px); }
-	#mapsHere, #voidMapsHere, #mapsHere.mapSize0, #mapsHere.mapSize2 { height: auto; max-height: calc(100vh - 10.5vw - 220px); }
+	.buyContainerSizeSm { height: calc(100vh - 9vw - var(--appBuyOffsetSm, 145px)); }
+	.buyContainerSizeLg { height: calc(100vh - 9vw - var(--appBuyOffsetLg, 125px)); }
+	#rightCol { height: calc(100vh - 9vw - 30px); }
+	#mapsHere, #voidMapsHere, #mapsHere.mapSize0, #mapsHere.mapSize2 { height: auto; max-height: calc(100vh - 9vw - 220px); }
 }
