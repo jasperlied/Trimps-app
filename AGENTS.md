@@ -50,7 +50,7 @@ Everything is served locally (no CDNs), so the app works offline.
 ## AutoTrimps profiles (Jasper's preference)
 
 Jasper wants to make the strategic calls himself, without feeling like a passenger. **Light is the default.**
-- **Light:** auto fight, stance, buildings, jobs, upgrades, gather, equipment, Gene Assist (timer 30s, Spire 45s), map bonus and prestige maps, golden upgrades (Void until 72%, then Battle), Nature, magmite/generator, Auto Perks (Perky) with Preset Swap per challenge (z280 preset for pushing), **auto portal = Helium Per Hour, "Portal: After Voids", don't portal before z310**. Off: HD farming, auto heirlooms, Fluffy evolve, dailies, C2 runner, bone shrine automation, Spire farming.
+- **Light:** auto fight, stance, buildings, jobs, upgrades, gather, equipment, Gene Assist (timer 30s, Spire 45s), map bonus and prestige maps, golden upgrades (Void until 72%, then Battle), Nature, magmite/generator, Auto Perks (Perky) with Preset Swap per challenge (z280 preset for pushing), **Warpstations + Auto Gigastations on** (AT's default is off — this was missing in v1.0.0), **auto portal = Helium Per Hour, "Portal: After Voids", don't portal before z310**. Off: HD farming, auto heirlooms, Fluffy evolve, dailies, C2 runner, bone shrine automation, Spire farming.
 - **Full:** Light plus HD farming, auto heirlooms, Fluffy evolve, Spire hits-survived 5.
 - Profiles live in `localStorage.atSettingsProfiles` and the AT `profileSettings` rows.
 
@@ -86,4 +86,4 @@ Serve locally with `python3 -m http.server 8765` from the repo root, then:
 - Keep changes minimal and practical. Jasper dislikes over-engineering and is on mobile.
 - After any change: `python3 gen-sw.py`, commit, push. Commit messages end with the attribution lines if the session requires them.
 - Update `CHANGELOG.md` (human-readable) and this file (technical) with every change.
-- Versions: tag releases `vMAJOR.MINOR.PATCH` (patch = fix, minor = feature, major = new upstream Trimps version or another big change), add a matching heading to `CHANGELOG.md`, and push the tag (`git push origin vX.Y.Z`). Current: v1.0.0.
+- Versions: tag releases `vMAJOR.MINOR.PATCH` (patch = fix, minor = feature, major = new upstream Trimps version or another big change), add a matching heading to `CHANGELOG.md`, and push the tag (`git push origin vX.Y.Z`). Current: v1.0.1.

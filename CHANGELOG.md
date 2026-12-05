@@ -2,6 +2,9 @@
 
 What changed in the app, newest first. Technical details for agents and developers are in `AGENTS.md`.
 
+## v1.0.1 — 2026-12-06
+- Fix: Warpstations and Auto Gigastations are now on in the Light and Full AutoTrimps profiles. AutoTrimps has them off by default, so v1.0.0 never bought Warpstations or Gigastations. This only affects new installs; existing players switch it on in AutoTrimps → Buildings.
+
 ## v1.0.0 — 2026-12-04 (Trimps 5.10.1, AutoTrimps SadAugust 7.2.8)
 - Added `AGENTS.md` (complete list of customizations, update procedure, tests) and the tools under `dev/`.
 - Update fix: the app always loads the newest page when online, and updates never cache stale files.
