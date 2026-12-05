@@ -2,6 +2,9 @@
 
 What changed in the app, newest first. Technical details for agents and developers are in `AGENTS.md`.
 
+## v1.0.2 — 2026-12-06
+- Cloud save: if the upload when you leave the app gets cut off by the phone, it is retried as soon as you come back or reopen the app. The Cloud window shows the last error, if there was one.
+
 ## v1.0.1 — 2026-12-06
 - Fix: Warpstations and Auto Gigastations are now on in the Light and Full AutoTrimps profiles. AutoTrimps has them off by default, so v1.0.0 never bought Warpstations or Gigastations. This only affects new installs; existing players switch it on in AutoTrimps → Buildings.
 

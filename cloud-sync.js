@@ -57,10 +57,13 @@
 		files[FILE_META] = { content: JSON.stringify(localMeta()) };
 		return gh('PATCH', '/gists/' + c.gistId, { files: files }, c.token, opts.keepalive).then(function () {
 			lastUploadedSave = s;
-			c = cfg(); c.lastUpload = Date.now(); c.lastLocal = c.lastUpload; setCfg(c);
+			c = cfg(); c.lastUpload = Date.now(); c.lastLocal = c.lastUpload; c.pending = false; c.lastError = ''; setCfg(c);
 			status('Uploaded ' + new Date().toLocaleTimeString());
 			return 'ok';
-		}).catch(function (e) { status('Upload failed: ' + e.message); throw e; });
+		}).catch(function (e) {
+			var c2 = cfg(); c2.pending = true; c2.lastError = new Date().toLocaleString() + ': ' + e.message; setCfg(c2);
+			status('Upload failed: ' + e.message); throw e;
+		});
 	}
 
 	function fetchCloud() {
@@ -132,7 +135,8 @@
 			}));
 		} else {
 			var info = document.createElement('div');
-			info.innerHTML = 'Connected. Auto upload every 10 min and when you leave the app.<br>Last upload: ' + (c.lastUpload ? new Date(c.lastUpload).toLocaleString() : 'never');
+			info.innerHTML = 'Connected. Uploads every 10 min while open, when you leave the app, and when you come back.<br>Last upload: ' + (c.lastUpload ? new Date(c.lastUpload).toLocaleString() : 'never') +
+				(c.lastError ? '<br><span style="color:#f99">Last error: ' + c.lastError.replace(/</g, '&lt;') + '</span>' : '');
 			panel.appendChild(info);
 			panel.appendChild(btn('Upload now', '#27a', function () { status('Uploading...'); upload({ force: true }); }));
 			panel.appendChild(btn('Load from cloud', '#a72', function () {
@@ -184,8 +188,8 @@
 			var newerThanLocal = cloud.meta.savedAt > Math.max(localCfg.lastUpload || 0, localCfg.lastLocal || 0) + 60000;
 			if (newerThanLocal && cloud.save !== save(true)) {
 				confirmBox('There is a newer cloud save (zone ' + (cloud.meta.world || '?') + ', ' + new Date(cloud.meta.savedAt).toLocaleString() + '). Load it on this device?', function () { applyCloud(cloud); });
-			} else if (justConnected) {
-				upload({ force: true });
+			} else if (justConnected || cfg().pending) {
+				upload({ force: true }).catch(function () {});
 			}
 		}).catch(function (e) { console.warn('Cloud check failed', e); });
 	}
@@ -197,8 +201,11 @@
 		document.addEventListener('visibilitychange', function () {
 			if (document.visibilityState === 'hidden' && cfg().auto && !applying) {
 				try { save(false, true); } catch (e) {}
-				var c = cfg(); c.lastLocal = Date.now(); setCfg(c);
-				upload({ keepalive: true }).catch(function () {});
+				var c = cfg(); c.lastLocal = Date.now(); c.pending = true; setCfg(c);
+				upload({ keepalive: true, force: true }).catch(function () {});
+			} else if (document.visibilityState === 'visible' && cfg().pending && !applying) {
+				// the upload while leaving may have been cut off by the phone: send it now
+				setTimeout(function () { upload({ force: true }).catch(function () {}); }, 3000);
 			}
 		});
 	}
