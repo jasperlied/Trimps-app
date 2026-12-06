@@ -2,6 +2,9 @@
 
 What changed in the app, newest first. Technical details for agents and developers are in `AGENTS.md`.
 
+## v1.0.3 — 2026-12-06
+- Fix: the player-owned Spire (Spire tab) is unlocked. The starter save marked Spire I as cleared without running the game's first-clear reward, so it was never built. Existing players get it automatically on the next open, with 20 Spirestones and 200 Runestones.
+
 ## v1.0.2 — 2026-12-06
 - Cloud save: if the upload when you leave the app gets cut off by the phone, it is retried as soon as you come back or reopen the app. The Cloud window shows the last error, if there was one.
 
