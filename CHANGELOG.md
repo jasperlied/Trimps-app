@@ -2,6 +2,12 @@
 
 What changed in the app, newest first. Technical details for agents and developers are in `AGENTS.md`.
 
+## v1.0.4 — 2026-12-06
+- The save gets what a z310 player has collected on the way. These are added automatically on the next open:
+  - Completed Decay, Frugal and Slow challenges. That means Megabooks at 60%, and the **Arbalest** and **Gambeson** equipment.
+  - **RoboTrimp level 10**, with the Bionic Wonderland rewards (Foremany, Geneticistassist and so on) and the next Bionic Wonderland map at z275.
+  - **Your own Spire**: 7 floors, Poison and Condenser unlocked, upgraded traps, a ready-made layout, 1.5M Runestones and 160 Spirestones.
+
 ## v1.0.3 — 2026-12-06
 - Fix: the player-owned Spire (Spire tab) is unlocked. The starter save marked Spire I as cleared without running the game's first-clear reward, so it was never built. Existing players get it automatically on the next open, with 20 Spirestones and 200 Runestones.
 
